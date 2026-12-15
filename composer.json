@@ -1,0 +1,48 @@
+{
+  "name": "crawlora/mapgenie",
+  "description": "PHP client for Crawlora's hosted Map Genie API. Access game and map discovery, map data and heatmaps, location search, and checklists.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "mapgenie",
+    "map-genie",
+    "mapgenie-api",
+    "map-genie-api",
+    "mapgenie-scraper",
+    "map-genie-scraper",
+    "mapgenie-data",
+    "map-genie-data",
+    "mapgenie-game-map-discovery",
+    "mapgenie-map-data-heatmaps",
+    "mapgenie-location-search",
+    "mapgenie-checklists"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Mapgenie\\": "php/src/Crawlora/Mapgenie/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Mapgenie\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=mapgenie-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-mapgenie",
+    "docs": "https://github.com/Crawlora-org/crawlora-mapgenie/blob/main/php/README.md"
+  }
+}
