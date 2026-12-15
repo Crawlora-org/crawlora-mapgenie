@@ -1,0 +1,1146 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.Game": {
+      "properties": {
+        "available_on_ign": {
+          "type": "boolean"
+        },
+        "config": {
+          "$ref": "#/definitions/mapgenie.GameConfig"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "maps": {
+          "items": {
+            "$ref": "#/definitions/mapgenie.GameMap"
+          },
+          "type": "array"
+        },
+        "meta_description": {
+          "type": "string"
+        },
+        "meta_title": {
+          "type": "string"
+        },
+        "platforms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.GameConfig": {
+      "properties": {
+        "heatmaps_enabled": {
+          "type": "boolean"
+        },
+        "pro_features_enabled": {
+          "type": "boolean"
+        },
+        "show_tags": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.GameMap": {
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "game_id": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "premium": {
+          "type": "boolean"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "work_in_progress": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.GamePage": {
+      "properties": {
+        "catalog": {
+          "type": "object"
+        },
+        "content_html": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "game": {
+          "type": "object"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/mapgenie.PageLink"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.Heatmap": {
+      "properties": {
+        "data": {
+          "type": "object"
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "ign_link": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "premium": {
+          "type": "boolean"
+        },
+        "style": {
+          "type": "object"
+        },
+        "tile_set_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.HeatmapsResponse": {
+      "properties": {
+        "heatmaps": {
+          "items": {
+            "$ref": "#/definitions/mapgenie.Heatmap"
+          },
+          "type": "array"
+        },
+        "map_id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.Homepage": {
+      "properties": {
+        "default_sort": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "games": {
+          "items": {
+            "$ref": "#/definitions/mapgenie.HomepageGame"
+          },
+          "type": "array"
+        },
+        "platform_filters": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "search_input": {
+          "type": "string"
+        },
+        "series": {
+          "items": {
+            "$ref": "#/definitions/mapgenie.HomepageSeries"
+          },
+          "type": "array"
+        },
+        "sort_options": {
+          "items": {
+            "$ref": "#/definitions/mapgenie.HomepageOption"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "upcoming_games": {
+          "items": {
+            "$ref": "#/definitions/mapgenie.UpcomingGame"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.HomepageGame": {
+      "properties": {
+        "featured_order": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "platforms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "release_date": {
+          "type": "integer"
+        },
+        "search_content": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.HomepageOption": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.HomepageSeries": {
+      "properties": {
+        "background_url": {
+          "type": "string"
+        },
+        "game_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.Location": {
+      "properties": {
+        "category_id": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "features": {
+          "type": "object"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "ign_page_id": {
+          "type": "object"
+        },
+        "latitude": {
+          "type": "string"
+        },
+        "longitude": {
+          "type": "string"
+        },
+        "map_id": {
+          "type": "integer"
+        },
+        "media": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "region_id": {
+          "type": "integer"
+        },
+        "tags": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.MapData": {
+      "properties": {
+        "coordinateAreas": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "distanceToolConfig": {
+          "type": "object"
+        },
+        "heatmapCategories": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "heatmapGroups": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "images": {
+          "type": "object"
+        },
+        "locations": {
+          "items": {
+            "$ref": "#/definitions/mapgenie.Location"
+          },
+          "type": "array"
+        },
+        "map": {
+          "$ref": "#/definitions/mapgenie.MapRef"
+        },
+        "maps": {
+          "items": {
+            "$ref": "#/definitions/mapgenie.MapRef"
+          },
+          "type": "array"
+        },
+        "presets": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "proCategoryLocationCounts": {
+          "type": "object"
+        },
+        "regions": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "routeStyles": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "routes": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "styles": {
+          "type": "object"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/definitions/mapgenie.Tag"
+          },
+          "type": "array"
+        },
+        "tagsById": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.MapPage": {
+      "properties": {
+        "game": {
+          "type": "object"
+        },
+        "map_data": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.MapRef": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.Page": {
+      "properties": {
+        "content_html": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.PageLink": {
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.SearchResponse": {
+      "properties": {
+        "locations": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.Sitemap": {
+      "properties": {
+        "urls": {
+          "items": {
+            "$ref": "#/definitions/mapgenie.SitemapURL"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.SitemapURL": {
+      "properties": {
+        "lastmod": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "number"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.Tag": {
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "game_id": {
+          "type": "integer"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "icon_color": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "mapgenie.UpcomingGame": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/mapgenie/games": {
+      "get": {
+        "description": "Returns the complete public game catalog from Map Genie's own GET /api/v1/games/ JSON response, including each game's original fields and its nested maps. Use the returned game and map slugs for page discovery, and map IDs for map data, search and heatmap requests. Map availability and premium flags are preserved so restricted maps can be identified.",
+        "operationId": "mapgenie-games",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "items": {
+                "$ref": "#/definitions/mapgenie.Game"
+              },
+              "type": "array"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Map Genie's public games and map catalog",
+        "tags": [
+          "mapgenie"
+        ]
+      }
+    },
+    "/mapgenie/games/{game_slug}": {
+      "get": {
+        "description": "Returns one game's public page metadata, the game catalog record, any page-embedded game object and map links. For five legacy-domain games, it uses the equivalent game metadata from a canonical Map Genie map page and constructs canonical map links from the catalog without contacting the external legacy host. Use mapgenie_sitemap for guide and checklist discovery.",
+        "operationId": "mapgenie-game",
+        "parameters": [
+          {
+            "description": "Game slug from mapgenie_games",
+            "in": "path",
+            "name": "game_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "cyberpunk-2077"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mapgenie.GamePage"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover a Map Genie game's maps and guide links",
+        "tags": [
+          "mapgenie"
+        ]
+      }
+    },
+    "/mapgenie/games/{game_slug}/maps/{map_slug}": {
+      "get": {
+        "description": "Returns the public map page's embedded map configuration, including its complete groups, categories, category flags and map metadata. The game and map slugs come from mapgenie_games. Map-level unavailable or premium maps return 404.",
+        "operationId": "mapgenie-map-page",
+        "parameters": [
+          {
+            "description": "Game slug from mapgenie_games",
+            "in": "path",
+            "name": "game_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "cyberpunk-2077"
+          },
+          {
+            "description": "Map slug from the selected game's maps",
+            "in": "path",
+            "name": "map_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "night-city"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mapgenie.MapPage"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a public map's categories and map configuration",
+        "tags": [
+          "mapgenie"
+        ]
+      }
+    },
+    "/mapgenie/homepage": {
+      "get": {
+        "description": "Returns the public homepage's server-rendered game cards in featured order, upcoming game cards, series membership, and the sort and platform filter values shown by the site. Map Genie sends the full game list in one page; its search and sorting controls run in the browser, and the homepage exposes no pagination or filter query parameters.",
+        "operationId": "mapgenie-homepage",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mapgenie.Homepage"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Map Genie's homepage games and ordering",
+        "tags": [
+          "mapgenie"
+        ]
+      }
+    },
+    "/mapgenie/maps/{map_id}/data": {
+      "get": {
+        "description": "Returns Map Genie's complete public GET /api/v1/maps/{map_id}/data payload, including POIs, regions, routes, tags, map styles and premium-category count metadata (Map Genie sends an empty array when no premium categories exist and an ID-to-count object otherwise). `tagsById` is an ID-keyed object for maps with tags and an empty array for maps with none. The map ID comes from mapgenie_games. Map-level unavailable or premium maps return 404; premium POI bodies are not included by Map Genie's own response.",
+        "operationId": "mapgenie-map-data",
+        "parameters": [
+          {
+            "description": "Map ID from mapgenie_games",
+            "in": "path",
+            "name": "map_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 115
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mapgenie.MapData"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a map's public POIs, regions, tags and counts",
+        "tags": [
+          "mapgenie"
+        ]
+      }
+    },
+    "/mapgenie/maps/{map_id}/heatmaps": {
+      "get": {
+        "description": "Returns Map Genie's own GET /api/v2/maps/{map_id}/heatmaps payload, including every heatmap's original metadata and premium flag. Public heatmap data is preserved; premium heatmap rows have no data payload in Map Genie's anonymous response. Maps without heatmap support, unavailable maps and premium maps return 404.",
+        "operationId": "mapgenie-map-heatmaps",
+        "parameters": [
+          {
+            "description": "Map ID from mapgenie_games",
+            "in": "path",
+            "name": "map_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mapgenie.HeatmapsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a map's public heatmap categories",
+        "tags": [
+          "mapgenie"
+        ]
+      }
+    },
+    "/mapgenie/maps/{map_id}/search": {
+      "get": {
+        "description": "Runs Map Genie's own map-scoped GET /api/v1/search request and returns its location and note ID arrays. This is not a global game search. Pass a map ID from mapgenie_games; use mapgenie_map_data to resolve returned location IDs. The only search parameter is the upstream free-text query.",
+        "operationId": "mapgenie-map-search",
+        "parameters": [
+          {
+            "description": "Map ID from mapgenie_games",
+            "in": "path",
+            "name": "map_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 115
+          },
+          {
+            "description": "Map Genie free-text search query",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "fast%20travel"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mapgenie.SearchResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search locations on one Map Genie map",
+        "tags": [
+          "mapgenie"
+        ]
+      }
+    },
+    "/mapgenie/pages/{game_slug}/{content_type}": {
+      "get": {
+        "description": "Reads Map Genie's public checklist page for a game. content_type is the singular checklist route. Plural `/checklists/{slug}` pages use mapgenie_page with content_type=checklists. Use mapgenie_games or mapgenie_sitemap to find valid games.",
+        "operationId": "mapgenie-checklist",
+        "parameters": [
+          {
+            "description": "Game slug from mapgenie_games",
+            "in": "path",
+            "name": "game_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "cyberpunk-2077"
+          },
+          {
+            "description": "Map Genie checklist route",
+            "enum": [
+              "checklist"
+            ],
+            "in": "path",
+            "name": "content_type",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mapgenie.Page"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a public Map Genie checklist page",
+        "tags": [
+          "mapgenie"
+        ]
+      }
+    },
+    "/mapgenie/pages/{game_slug}/{content_type}/{slug}": {
+      "get": {
+        "description": "Reads one public server-rendered guide, intel, quest or tools page from Map Genie's own site routes. Allowed content_type values are guides, intels, side-quests, main-quests, intel-chains, companion-quests, expert-intels, key-part-intels, faction-quests, plural checklists and public tools pages. Use mapgenie_sitemap for sitemap pages and mapgenie_game links for resources absent from the sitemap. No arbitrary URL is accepted.",
+        "operationId": "mapgenie-page",
+        "parameters": [
+          {
+            "description": "Game slug from mapgenie_games",
+            "in": "path",
+            "name": "game_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "cyberpunk-2077"
+          },
+          {
+            "description": "Map Genie page type",
+            "enum": [
+              "guides",
+              "intels",
+              "side-quests",
+              "main-quests",
+              "intel-chains",
+              "companion-quests",
+              "expert-intels",
+              "key-part-intels",
+              "faction-quests",
+              "checklists",
+              "tools"
+            ],
+            "in": "path",
+            "name": "content_type",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Page slug from the Map Genie sitemap or game page links",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "iconic-weapons"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mapgenie.Page"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read one public Map Genie resource or tools page",
+        "tags": [
+          "mapgenie"
+        ]
+      }
+    },
+    "/mapgenie/sitemap": {
+      "get": {
+        "description": "Parses Map Genie's public sitemap.xml and returns every URL, last-modified value and priority with a route type. The source route types are reported as game, map, guide, singular checklist, plural checklists, the original intel/quest path type, or other. The sitemap is one of the site's discovery sources; mapgenie_games also includes catalog maps omitted from the sitemap.",
+        "operationId": "mapgenie-sitemap",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mapgenie.Sitemap"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Map Genie games, maps, guides and other public pages",
+        "tags": [
+          "mapgenie"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "mapgenie"
+    }
+  ]
+}

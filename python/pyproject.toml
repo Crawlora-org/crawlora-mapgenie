@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crawlora-mapgenie"
+version = "0.1.0"
+description = "Python client for Crawlora's hosted Map Genie API. Access game and map discovery, map data and heatmaps, location search, and checklists."
+readme = "README.md"
+keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "mapgenie", "map-genie", "mapgenie-api", "map-genie-api", "mapgenie-scraper", "map-genie-scraper", "mapgenie-data", "map-genie-data", "mapgenie-game-map-discovery", "mapgenie-map-data-heatmaps", "mapgenie-location-search", "mapgenie-checklists"]
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Crawlora" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Typing :: Typed",
+]
+dependencies = ["typing-extensions>=4.7; python_version < '3.11'"]
+
+[project.optional-dependencies]
+async = ["httpx>=0.27"]
+test = ["mypy>=1.11", "pytest>=8"]
+
+[project.urls]
+Homepage = "https://crawlora.net/?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=mapgenie-python-homepage"
+Documentation = "https://crawlora.net/docs?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=mapgenie-python-api-docs"
+Repository = "https://github.com/Crawlora-org/crawlora-mapgenie"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["crawlora_mapgenie"]
+
+[tool.setuptools.package-data]
+"crawlora_mapgenie" = ["py.typed", "*.pyi"]

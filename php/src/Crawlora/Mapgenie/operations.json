@@ -1,0 +1,332 @@
+{
+  "platform": "mapgenie",
+  "operationCount": 10,
+  "operationIds": [
+    "mapgenie-checklist",
+    "mapgenie-game",
+    "mapgenie-games",
+    "mapgenie-homepage",
+    "mapgenie-map-data",
+    "mapgenie-map-heatmaps",
+    "mapgenie-map-page",
+    "mapgenie-map-search",
+    "mapgenie-page",
+    "mapgenie-sitemap"
+  ],
+  "methods": {
+    "games": "mapgenie-games",
+    "game": "mapgenie-game",
+    "map_page": "mapgenie-map-page",
+    "homepage": "mapgenie-homepage",
+    "map_data": "mapgenie-map-data",
+    "map_heatmaps": "mapgenie-map-heatmaps",
+    "map_search": "mapgenie-map-search",
+    "checklist": "mapgenie-checklist",
+    "page": "mapgenie-page",
+    "sitemap": "mapgenie-sitemap"
+  },
+  "operations": {
+    "mapgenie-games": {
+      "id": "mapgenie-games",
+      "method": "GET",
+      "path": "/mapgenie/games",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mapgenie-game": {
+      "id": "mapgenie-game",
+      "method": "GET",
+      "path": "/mapgenie/games/{game_slug}",
+      "pathParams": [
+        "game_slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game slug from mapgenie_games",
+          "in": "path",
+          "name": "game_slug",
+          "required": true,
+          "type": "string",
+          "x-example": "cyberpunk-2077"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mapgenie-map-page": {
+      "id": "mapgenie-map-page",
+      "method": "GET",
+      "path": "/mapgenie/games/{game_slug}/maps/{map_slug}",
+      "pathParams": [
+        "game_slug",
+        "map_slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game slug from mapgenie_games",
+          "in": "path",
+          "name": "game_slug",
+          "required": true,
+          "type": "string",
+          "x-example": "cyberpunk-2077"
+        },
+        {
+          "description": "Map slug from the selected game's maps",
+          "in": "path",
+          "name": "map_slug",
+          "required": true,
+          "type": "string",
+          "x-example": "night-city"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mapgenie-homepage": {
+      "id": "mapgenie-homepage",
+      "method": "GET",
+      "path": "/mapgenie/homepage",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mapgenie-map-data": {
+      "id": "mapgenie-map-data",
+      "method": "GET",
+      "path": "/mapgenie/maps/{map_id}/data",
+      "pathParams": [
+        "map_id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Map ID from mapgenie_games",
+          "in": "path",
+          "name": "map_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 115
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mapgenie-map-heatmaps": {
+      "id": "mapgenie-map-heatmaps",
+      "method": "GET",
+      "path": "/mapgenie/maps/{map_id}/heatmaps",
+      "pathParams": [
+        "map_id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Map ID from mapgenie_games",
+          "in": "path",
+          "name": "map_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mapgenie-map-search": {
+      "id": "mapgenie-map-search",
+      "method": "GET",
+      "path": "/mapgenie/maps/{map_id}/search",
+      "pathParams": [
+        "map_id"
+      ],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Map ID from mapgenie_games",
+          "in": "path",
+          "name": "map_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 115
+        },
+        {
+          "description": "Map Genie free-text search query",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "fast%20travel"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mapgenie-checklist": {
+      "id": "mapgenie-checklist",
+      "method": "GET",
+      "path": "/mapgenie/pages/{game_slug}/{content_type}",
+      "pathParams": [
+        "game_slug",
+        "content_type"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game slug from mapgenie_games",
+          "in": "path",
+          "name": "game_slug",
+          "required": true,
+          "type": "string",
+          "x-example": "cyberpunk-2077"
+        },
+        {
+          "description": "Map Genie checklist route",
+          "enum": [
+            "checklist"
+          ],
+          "in": "path",
+          "name": "content_type",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mapgenie-page": {
+      "id": "mapgenie-page",
+      "method": "GET",
+      "path": "/mapgenie/pages/{game_slug}/{content_type}/{slug}",
+      "pathParams": [
+        "game_slug",
+        "content_type",
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Game slug from mapgenie_games",
+          "in": "path",
+          "name": "game_slug",
+          "required": true,
+          "type": "string",
+          "x-example": "cyberpunk-2077"
+        },
+        {
+          "description": "Map Genie page type",
+          "enum": [
+            "guides",
+            "intels",
+            "side-quests",
+            "main-quests",
+            "intel-chains",
+            "companion-quests",
+            "expert-intels",
+            "key-part-intels",
+            "faction-quests",
+            "checklists",
+            "tools"
+          ],
+          "in": "path",
+          "name": "content_type",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Page slug from the Map Genie sitemap or game page links",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "iconic-weapons"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mapgenie-sitemap": {
+      "id": "mapgenie-sitemap",
+      "method": "GET",
+      "path": "/mapgenie/sitemap",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
